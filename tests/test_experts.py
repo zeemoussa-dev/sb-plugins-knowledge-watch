@@ -36,7 +36,7 @@ def test_research_is_filed_in_its_place_newest_on_top(registered, tmp_path):
                  markdown="**In short** Two regions.", sources=[{"url": "https://oracle.com/a", "title": "Oracle"}])
     call(api, "save_research", category="cloud", topic="oracle oci", title="Sovereign offer",
          markdown="**In short** A sovereign edition.", sources=["https://oracle.com/b"])
-    assert first["note"] == "Work/Knowledge Watch/Hyperscalers and cloud/Oracle OCI - research.md"
+    assert first["note"] == "Knowledge Watch/Hyperscalers and cloud/Oracle OCI - research.md"
     text = (tmp_path / first["note"]).read_text(encoding="utf-8")
     assert text.index("Sovereign offer") < text.index("UAE regions"), "the newest is on top, the older kept"
     notes = call(api, "research_notes", topic="Oracle OCI")["notes"]

@@ -6,7 +6,7 @@
 |---|---|
 | Cadence | **Weekly digest only.** No daily alerts. The web is scanned a few times a week. |
 | When | **Sunday 18:00 Dubai.** Strategic weekly is Monday 07:00, so the two do not land together. |
-| Vault | **One weekly note** under `Work/Knowledge Watch/`, so other agents find it through search. |
+| Vault | **One weekly note** in the vault's `Knowledge Watch` folder, so other agents find it through search. |
 | Links | **"Don't link it to the other Plugins."** No Entities registry, no Strategic Entities list. |
 | Interests | **"We need the ability to include the knowledge categories and topics he is interested in."** Categories and topics are his to edit, on the main screen. |
 | Screens | **Follow the framework's UI guidelines.** |
@@ -23,7 +23,7 @@ knowledge-researcher (web)  --save_items-->  data/KnowledgeWatch/items.json
         | digest_facts (items since the last digest)
         v
 knowledge-editor (no web)   --save_digest--> data/KnowledgeWatch/digests.json
-   Knowledge weekly, Sun 18:00 Dubai          + Work/Knowledge Watch/Knowledge Watch <date>.md
+   Knowledge weekly, Sun 18:00 Dubai          + Knowledge Watch/Knowledge Watch <date>.md
         | last reply
         v
 framework Pipeline delivery -> chat (person:<id>) and email (cbo-agent mailbox)

@@ -28,7 +28,7 @@ class FakeApi:
         self.writable = True
         self.caller = {"id": "u1", "name": "Operator", "disabled": False, "capabilities": ["manage_plugins"]}
         self.data = SimpleNamespace(read_text=self.files.get, write_text=self._write_data)
-        self.vault = SimpleNamespace(write_note=self._write_note,
+        self.vault = SimpleNamespace(write_note=self._write_note, note_folders=self._note_folders,
                                      may_read=lambda vault=None, person_id=None: True,
                                      may_write=lambda vault=None, person_id=None: self.writable)
         self.runtime = SimpleNamespace(run_cron_job=self._run)
@@ -60,6 +60,13 @@ class FakeApi:
         head = "\n".join(f"{k}: {json.dumps(v)}" for k, v in frontmatter.items())
         target.write_text(f"---\n{head}\n---\n{body}", encoding="utf-8")
         return f"{folder}/{name}.md"
+
+    def _note_folders(self, kind, *, vault=None):
+        """As the app answers (14.39): folders of that name at the top of the vault or
+        one below it, else the name itself."""
+        found = [path for pattern in ("*", "*/*") for path in sorted(self.root.glob(pattern))
+                 if path.is_dir() and path.name.casefold() == kind.casefold()]
+        return [path.relative_to(self.root).as_posix() for path in found] or [kind]
 
     def _run(self, job, profile=None):
         self.jobs.append((job, profile))

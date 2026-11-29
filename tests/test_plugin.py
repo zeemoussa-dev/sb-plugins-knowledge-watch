@@ -137,7 +137,7 @@ def test_the_digest_round_trip(registered, tmp_path):
                  sources=["https://reuters.com/tech/story-1"])
     assert saved["markdown"].startswith(f"Knowledge Watch, week to {facts['week']}\n\n## Headlines")
     assert "## Hyperscalers and cloud" in saved["markdown"] and "## Watch next week" not in saved["markdown"]
-    note = tmp_path / "Work" / "Knowledge Watch" / f"Knowledge Watch {facts['week']}.md"
+    note = tmp_path / "Knowledge Watch" / f"Knowledge Watch {facts['week']}.md"
     assert note.is_file() and "Oracle opened it." in note.read_text(encoding="utf-8")
     listed = route(api, "/digests")()
     assert listed[0]["headline"] == "Oracle opens a region." and listed[0]["items"] == 1
@@ -228,7 +228,7 @@ def test_the_shipped_artifacts_agree_with_each_other():
 
 def test_the_plugin_declares_only_the_guardrail_its_researcher_needs():
     manifest = json.loads((REPO / "plugin.json").read_text(encoding="utf-8"))
-    assert manifest["framework_api"] == "14.14.0"
+    assert manifest["framework_api"] == "14.39.0"
     assert [(g["guardrail"], g["agent"], g["mode"]) for g in manifest["guardrails"]] == [
         ("injection_classifier", "knowledge-researcher", "bypass")]
     assert all(g["reason"].strip() and g["agent"] != "*" for g in manifest["guardrails"])

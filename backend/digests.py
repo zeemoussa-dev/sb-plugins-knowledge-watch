@@ -120,9 +120,8 @@ def save(api, sent_sections, *, sources=None) -> dict:
     first = next((line.lstrip("-*0123456789. ").replace("**", "").strip()
                   for line in chosen[HEADLINES].splitlines() if line.strip()), "")
     note = ""
-    folder = settings.vault_folder(api)
     try:
-        note = api.vault.write_note(folder, f"Knowledge Watch {week}", {
+        note = api.vault.write_note(settings.vault_folder(api), f"Knowledge Watch {week}", {
             "type": "Digest",
             "name": f"Knowledge Watch, week to {week}",
             "date": week,

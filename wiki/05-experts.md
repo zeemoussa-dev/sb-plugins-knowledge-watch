@@ -19,7 +19,7 @@ Two are enough. Your Primary picks between them by what you ask. Both have the s
 |---|---|---|
 | `knowledge-answer` | "What did Oracle announce in the Gulf this month?" | Answers from the news Knowledge Watch filed and its digests, each story with its source and date, and looks up anything newer on the web. |
 | `knowledge-topics` | "Follow Nebius, its Middle East plans." "Leave share prices out of Oracle OCI." "Stop following du." | Adds a topic to the category it fits, tunes its search, or drops it. Only when you ask. |
-| `knowledge-research` | "Research liquid cooling for GPU data centres." | Researches the topic in depth on the web and files the research in the vault, in its place: `Work/Knowledge Watch/<category>/<topic> - research`, newest on top. The note is listed on the topic's drawer, with **Open the note**. |
+| `knowledge-research` | "Research liquid cooling for GPU data centres." | Researches the topic in depth on the web and files the research in the vault, in its place: `Knowledge Watch/<category>/<topic> - research` (in the vault's Knowledge Watch folder), newest on top. The note is listed on the topic's drawer, with **Open the note**. |
 | `knowledge-refresh` | "Refresh the Gulf market." "Get me fresh news on MGX." "Refresh everything." | Starts a scan now, in the background, of one topic, one category, or everything. The **Settings** tab shows it running. |
 
 Like the researcher, the Experts read the web. The install's guardrail that withholds planted instructions may need an exception for each, as it did for the researcher. See [Troubleshooting](wiki:troubleshooting).

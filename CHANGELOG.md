@@ -2,6 +2,13 @@
 
 All notable changes to the Knowledge Watch plugin.
 
+## [1.5.1] - 2026-11-29
+
+Built for Plugin API **14.39.0**. BUG-204 (ADR-v3.034): no folder named `Work` is assumed.
+
+- fix: **the Vault folder setting defaults to `Knowledge Watch`** (it was `Work/Knowledge Watch`): the folder of that name the vault already has, or the Admin's choice for it (`api.vault.note_folders`), else a new one. A folder a person saved is used as written. A vault with `Work/Knowledge Watch` files there as before.
+- fix: more research on a topic goes to the note it already has when the vault keeps Knowledge Watch in more than one folder.
+
 ## [1.5.0] - 2026-11-19
 
 The operator: Knowledge Watch sent a long digest on Sunday 15 November with no news, only "everything is quiet". Why was it sent, and why was there no news? The install's own records showed this:

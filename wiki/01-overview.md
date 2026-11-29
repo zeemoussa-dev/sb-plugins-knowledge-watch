@@ -14,7 +14,7 @@ You choose what it follows. Each **knowledge category** is a beat, with the **to
 
 - **A weekly digest**, every Sunday at 18:00 Dubai. It opens with the headlines, has one section per category, and ends with what to watch next week. Every story carries its source and date. Where the editor says what a story means for Core42, that is marked as its inference.
 - The digest is sent to you by chat and by email, wherever the Settings page says.
-- It is also filed as a note in the vault (`Work/Knowledge Watch/`), so other agents can find it through search.
+- It is also filed as a note in the vault (in its `Knowledge Watch` folder, wherever the vault keeps it, unless the Admin chose another), so other agents can find it through search.
 
 There are no daily alerts. Between digests, the **News** tab shows every item as it is filed.
 

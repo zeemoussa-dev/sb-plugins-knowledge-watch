@@ -32,8 +32,11 @@ numbers exact, each with its source and date. Close each section with what it me
 Core42 when there is something to say, marked as your inference. Skip what does not
 matter; a quiet section gets one line saying so."""
 
+# The kind of note the digest and research are, which `api.vault.note_folders` finds (14.39).
+NOTE_KIND = "Knowledge Watch"
+
 DEFAULTS = {
-    "vault_folder": "Work/Knowledge Watch",
+    "vault_folder": NOTE_KIND,
     "preferred_domains": ", ".join(PREFERRED_DOMAINS),
     "blocked_domains": "",
     "horizon_days": "7",
@@ -81,8 +84,18 @@ def max_items(api) -> int:
     return number(api, "max_items", 1, 20)
 
 
+def vault_folders(api) -> list[str]:
+    """Where the notes are filed, the first for a new one. The default names only the kind, so it
+    is the `Knowledge Watch` folder the vault already has (or the Admin's choice for it), else a
+    new one. Any other saved value is that vault-relative folder."""
+    saved = get(api, "vault_folder").strip("/\\") or NOTE_KIND
+    if saved.casefold() == NOTE_KIND.casefold():
+        return list(api.vault.note_folders(NOTE_KIND))
+    return [saved]
+
+
 def vault_folder(api) -> str:
-    return get(api, "vault_folder").strip("/\\") or DEFAULTS["vault_folder"]
+    return vault_folders(api)[0]
 
 
 def all_values(api) -> dict[str, str]:

@@ -16,7 +16,7 @@ type Open = { kind: 'pipeline'; id: string } | { kind: 'delivery' } | { kind: 't
   | { kind: 'scan-size' } | null;
 
 const TEXTS: Record<TextKey, { label: string; hint: string; long: boolean }> = {
-  vault_folder: { label: 'Vault folder', hint: 'Where each weekly digest is filed as a note, vault-relative.', long: false },
+  vault_folder: { label: 'Vault folder', hint: 'Where each weekly digest is filed as a note, vault-relative. "Knowledge Watch" is the folder of that name your vault already has, or a new one.', long: false },
   preferred_domains: { label: 'Preferred sources', hint: 'Domains the researcher looks at first, comma-separated.', long: true },
   blocked_domains: { label: 'Blocked sources', hint: 'Domains never filed, comma-separated. A subdomain is blocked too.', long: false },
   scan_prompt: { label: 'How the web is scanned', hint: '{category}, {category_about}, {since}, {topics} and {preferred} are filled in.', long: true },
