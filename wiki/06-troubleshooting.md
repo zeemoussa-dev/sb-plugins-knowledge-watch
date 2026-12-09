@@ -30,4 +30,4 @@ screens: [/knowledge-watch, /settings/plugins/knowledge-watch]
 
 **The digest note is missing from the vault.** The digest's header on the screen says why, such as a folder outside the vault. Change **Vault folder** on the Settings page.
 
-**After an update the screen says it stopped working, or shows old figures.** The backend still runs the plugin's previous code. Use **Restart now** on Settings › System, then reload the page.
+**After an update the screen says it stopped working, or shows old figures.** The backend still runs the plugin's previous code. A hosted server loads the new code by itself within a minute, so reload the page. On another install use **Restart now** on Settings › System, then reload the page.

@@ -2,6 +2,10 @@
 
 All notable changes to the Knowledge Watch plugin.
 
+## [1.5.2] - 2026-12-09
+
+Docs only, no code change. The troubleshooting page no longer says every install must restart after an update: a hosted server loads the new backend by itself.
+
 ## [1.5.1] - 2026-11-29
 
 Built for Plugin API **14.39.0**. BUG-204 (ADR-v3.034): no folder named `Work` is assumed.
