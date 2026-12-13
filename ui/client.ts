@@ -1,4 +1,5 @@
-import { apiFetch, ApiError } from '../../pluginHost/api';
+import { refusalText } from '../../pluginHost/framework';
+import { apiFetch } from '../../pluginHost/api';
 
 const BASE = '/plugins/knowledge-watch';
 
@@ -7,16 +8,7 @@ function send<T>(path: string, method: string, body?: unknown): Promise<T> {
 }
 
 /** What the backend refused, in its own words. */
-export function reason(error: unknown): string {
-  if (error instanceof ApiError) {
-    try {
-      return JSON.parse(error.message).detail ?? error.message;
-    } catch {
-      return error.message;
-    }
-  }
-  return String(error);
-}
+export const reason = (error: unknown): string => refusalText(error);
 
 // -- the CBO's interests ------------------------------------------------------------
 

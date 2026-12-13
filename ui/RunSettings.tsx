@@ -72,11 +72,10 @@ function PipelineCard({ view, mayRun, mayAdmin, scanRunning, onChanged }: {
   }
 
   return (
-    <Card title={name}
+    <Card title={<>{name} <StatusBadge tone={health.tone}>{health.label}</StatusBadge></>}
           description={view.kind === 'scan'
             ? 'Searches the web for every topic and files what it finds. It sends nothing.'
-            : 'Writes the weekly digest from what was filed, and sends it.'}
-          actions={<StatusBadge tone={health.tone}>{health.label}</StatusBadge>}>
+            : 'Writes the weekly digest from what was filed, and sends it.'}>
       <div className="stack">
         {failed && <Notice tone="error">{failed}</Notice>}
         {view.why && view.state !== 'running' && (

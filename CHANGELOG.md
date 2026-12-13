@@ -2,6 +2,11 @@
 
 All notable changes to the Knowledge Watch plugin.
 
+## [1.5.2] - 2026-12-13
+
+- fix: A Pipeline's status shows beside its name again.
+- fix: A failed request says why in a plain sentence, never as raw server text.
+
 ## [1.5.1] - 2026-11-29
 
 Built for Plugin API **14.39.0**. BUG-204 (ADR-v3.034): no folder named `Work` is assumed.
